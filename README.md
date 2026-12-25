@@ -10,7 +10,7 @@ The portfolio is under active development. During 2027, Yash's career objective 
 
 ## Current development status
 
-The repository currently contains a minimal temporary placeholder. The final Coming Soon page, portfolio sections, design system and comprehensive SEO implementation are not yet implemented.
+The repository currently contains a minimal design-system preview. The final Coming Soon page, portfolio sections and comprehensive SEO implementation are not yet implemented.
 
 ## Technology stack
 
@@ -84,15 +84,21 @@ npm run start
 ## Project structure
 
 ```text
+DESIGN_SYSTEM.md
 src/
   app/
     globals.css
     layout.tsx
     page.tsx
+  components/
+    action-link.tsx
+    brand-mark.tsx
+    container.tsx
+    section-label.tsx
 public/
 ```
 
-The `src/app` directory follows the Next.js App Router convention. Components, content modules and utilities should be introduced only when an implementation requires them.
+The `src/app` directory follows the Next.js App Router convention. The design tokens and component conventions are documented in [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md). Content modules and utilities should be introduced only when an implementation requires them.
 
 ## Git workflow
 

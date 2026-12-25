@@ -9,17 +9,17 @@ This repository is the foundation for Yash Mishra's personal professional portfo
 - The Next.js App Router is used for routing and server-rendered application structure.
 - Cache Components and Partial Prefetching are enabled in the verified Next.js configuration.
 - Tailwind CSS is used for styling, with its Turbopack integration preserved.
+- The approved dark visual identity is expressed through semantic CSS custom properties and Tailwind CSS 4 theme tokens documented in `DESIGN_SYSTEM.md`.
 - TypeScript strict mode and the `@/*` import alias are enabled.
 - Server Components are preferred because they avoid unnecessary client JavaScript.
 - Client Components should be introduced only for genuine browser interactivity.
+- Shared presentation primitives live under `src/components/` and remain server-rendered unless interaction requires otherwise.
 - Static professional content should be typed and kept close to the feature that uses it.
 - Placeholder and final portfolio sections should not introduce empty components or speculative abstractions.
 
 ## Styling and presentation
 
-Tailwind CSS is the baseline styling approach. Global CSS should remain limited to framework setup and genuinely shared foundations until a design system is required.
-
-The eventual portfolio will use a minimal, accessible, dark professional visual direction. Final design decisions, typography and design tokens will be approved before implementation.
+Tailwind CSS is the baseline styling approach. Global CSS contains the semantic palette, system font stacks, typography and layout tokens, accessible focus styling and reduced-motion behavior. See `DESIGN_SYSTEM.md` for usage conventions.
 
 ## Progressive development
 
@@ -50,7 +50,7 @@ Performance should be protected through server-first rendering, minimal JavaScri
 
 The following are intentionally deferred:
 
-- Final typography and visual design system.
+- Detailed content and page layouts for future portfolio sections.
 - Comprehensive SEO and structured data.
 - A blog or CMS.
 - Database and authentication infrastructure.
