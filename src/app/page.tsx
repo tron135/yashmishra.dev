@@ -56,6 +56,7 @@ export default function Home() {
 
                 <div className="mt-8 flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap">
                   <ActionLink
+                    aria-label="Let's connect on LinkedIn"
                     className="w-full gap-2 active:translate-y-px min-[400px]:w-auto"
                     href={siteConfig.socialProfiles.linkedIn}
                     rel="noopener noreferrer"
@@ -65,6 +66,7 @@ export default function Home() {
                     Let&apos;s connect
                   </ActionLink>
                   <ActionLink
+                    aria-label="Get in touch by email"
                     className="w-full gap-2 active:translate-y-px min-[400px]:w-auto"
                     href={`mailto:${siteConfig.contactEmail}`}
                     variant="secondary"
