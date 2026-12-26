@@ -14,7 +14,7 @@ This repository is the foundation for Yash Mishra's personal professional portfo
 - Server Components are preferred because they avoid unnecessary client JavaScript.
 - Client Components should be introduced only for genuine browser interactivity.
 - Shared presentation primitives live under `src/components/` and remain server-rendered unless interaction requires otherwise.
-- The Coming Soon page uses a shared inline SVG icon set, functional profile/contact links and a static copyright release-year constant to keep rendering deterministic.
+- The Coming Soon page uses a shared inline SVG icon set, functional profile/contact links and static content to keep rendering deterministic.
 - Ambient background treatment and entrance motion are CSS-only; entrance motion is enabled only when reduced motion is not requested.
 - Static professional content should be typed and kept close to the feature that uses it.
 - Placeholder and final portfolio sections should not introduce empty components or speculative abstractions.
@@ -45,7 +45,7 @@ Future AI projects may include separate APIs or applications built with Python, 
 - The homepage's server-rendered JSON-LD graph connects `WebSite`, `ProfilePage` and `Person` using stable canonical identifiers. Dynamic or unsupported personal claims must not be added.
 - `src/app/robots.ts` allows public crawling and references the sitemap. `src/app/sitemap.ts` lists only the current public homepage and avoids fabricated modification timestamps.
 - Native file conventions generate the vector favicon, Apple touch icon and social images. The OG and Twitter images share a source renderer and are designed for static generation without remote assets.
-- Future pages should consume the central configuration, add accurate route-specific metadata, and extend the sitemap only when the page is public.
+- Future public routes should consume the central configuration, define their own canonical URL rather than inheriting the homepage canonical, add accurate route-specific metadata, and extend the sitemap only when the page is public.
 
 SEO cannot guarantee indexing, rankings, rich-result eligibility or identity disambiguation. After deployment, verify Search Console with Google's supplied DNS TXT record, submit the sitemap, inspect/request indexing for the canonical homepage, verify and submit to Bing Webmaster Tools, validate structured data and social previews, add the domain to the approved profiles, and confirm preview deployment indexing controls. Do not claim these integrations are complete before verification.
 

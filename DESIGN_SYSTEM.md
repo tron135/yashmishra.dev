@@ -47,7 +47,7 @@ Reusable server components live under `src/components/`. Current primitives are 
 
 - `Container` centralizes content width and responsive gutters.
 - `ActionLink` renders a real anchor with a required destination and primary or secondary styling. Use a native button for actions that mutate local state or submit forms.
-- `SectionLabel` presents concise section context.
+- `SectionLabel` is retained for future portfolio sections and is not required on the current Coming Soon page.
 - `BrandMark` renders the decorative `YM.` monogram; the page's heading supplies the accessible name.
 - `icons.tsx` provides 18px outline interface icons and filled GitHub/LinkedIn brand silhouettes. Decorative SVGs are hidden from assistive technology; icon-only links provide accessible names on their anchors.
 
@@ -69,7 +69,7 @@ The page uses a brief CSS entrance for the hero, profile panel and announcement,
 
 Build mobile-first. Let content wrap naturally, use responsive gutters and typography tokens, and switch to multi-column layouts only when there is room. Check that headings, controls and supporting text fit without overlap at narrow widths. Provide approximately 44px targets for icon-only actions. Avoid viewport-width font scaling and fixed-height content regions.
 
-The footer uses a static release-year constant in the Server Component; update it deliberately when the release year changes rather than deriving it from request-time or client time.
+The footer copyright intentionally omits the year to avoid annual date maintenance and keep the content deterministic.
 
 ## Browser and social branding
 
