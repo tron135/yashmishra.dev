@@ -84,7 +84,63 @@ button {
 		color 160ms ease,
 		background-color 160ms ease,
 		border-color 160ms ease,
-		box-shadow 160ms ease;
+		box-shadow 160ms ease,
+		transform 160ms ease;
+}
+
+.page-atmosphere {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.page-atmosphere::before,
+.page-atmosphere::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.page-atmosphere::before {
+	background-image: radial-gradient(circle, rgb(148 163 184 / 0.2) 1px, transparent 1.2px);
+	background-size: 28px 28px;
+	opacity: 0.3;
+	-webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 74%);
+	mask-image: linear-gradient(to bottom, #000 0%, transparent 74%);
+}
+
+.page-atmosphere::after {
+	background:
+		radial-gradient(ellipse 42rem 30rem at 12% 20%, rgb(56 189 248 / 0.075), transparent 72%),
+		radial-gradient(ellipse 36rem 28rem at 88% 74%, rgb(129 140 248 / 0.06), transparent 72%);
+}
+
+@keyframes page-enter {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.entrance {
+		animation: page-enter 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+
+	.entrance-panel {
+		animation-delay: 100ms;
+	}
+
+	.entrance-announcement {
+		animation-delay: 180ms;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,12 +14,14 @@ This repository is the foundation for Yash Mishra's personal professional portfo
 - Server Components are preferred because they avoid unnecessary client JavaScript.
 - Client Components should be introduced only for genuine browser interactivity.
 - Shared presentation primitives live under `src/components/` and remain server-rendered unless interaction requires otherwise.
+- The Coming Soon page uses a shared inline SVG icon set, functional profile/contact links and a static copyright release-year constant to keep rendering deterministic.
+- Ambient background treatment and entrance motion are CSS-only; entrance motion is enabled only when reduced motion is not requested.
 - Static professional content should be typed and kept close to the feature that uses it.
 - Placeholder and final portfolio sections should not introduce empty components or speculative abstractions.
 
 ## Styling and presentation
 
-Tailwind CSS is the baseline styling approach. Global CSS contains the semantic palette, system font stacks, typography and layout tokens, accessible focus styling and reduced-motion behavior. See `DESIGN_SYSTEM.md` for usage conventions.
+Tailwind CSS is the baseline styling approach. Global CSS contains the semantic palette, system font stacks, typography and layout tokens, accessible focus styling, decorative dot/glow background layers and reduced-motion-aware entrance motion. See `DESIGN_SYSTEM.md` for usage conventions.
 
 ## Progressive development
 

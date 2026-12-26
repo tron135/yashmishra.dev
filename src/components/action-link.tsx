@@ -8,9 +8,10 @@ type ActionLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
 };
 
 const variantClasses: Record<ActionLinkVariant, string> = {
-  primary: "border-transparent bg-accent text-background hover:bg-accent/90",
+  primary:
+    "border-transparent bg-accent text-background hover:bg-accent/90 active:bg-accent/80",
   secondary:
-    "border-border bg-surface text-foreground hover:border-accent/70 hover:bg-surface/80",
+    "border-border bg-surface text-foreground hover:border-accent/70 hover:bg-surface/80 active:border-accent active:bg-background",
 };
 
 export function ActionLink({

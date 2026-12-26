@@ -10,7 +10,7 @@ The portfolio is under active development. During 2027, Yash's career objective 
 
 ## Current development status
 
-The repository currently contains a minimal design-system preview. The final Coming Soon page, portfolio sections and comprehensive SEO implementation are not yet implemented.
+The repository currently contains a Coming Soon page introducing Yash's professional identity while the complete portfolio is in development. Full portfolio sections and comprehensive SEO implementation are not yet implemented.
 
 ## Technology stack
 
@@ -94,6 +94,7 @@ src/
     action-link.tsx
     brand-mark.tsx
     container.tsx
+    icons.tsx
     section-label.tsx
 public/
 ```

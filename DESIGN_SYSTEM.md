@@ -43,12 +43,13 @@ Prefer the named sizes and comfortable line heights over arbitrary values. Keep 
 
 ## Component conventions
 
-Reusable server components live under `src/components/`. Current primitives are `Container`, `ActionLink`, `SectionLabel` and `BrandMark`.
+Reusable server components live under `src/components/`. Current primitives are `Container`, `ActionLink`, `SectionLabel`, `BrandMark` and the shared inline SVG exports in `icons.tsx`.
 
 - `Container` centralizes content width and responsive gutters.
 - `ActionLink` renders a real anchor with a required destination and primary or secondary styling. Use a native button for actions that mutate local state or submit forms.
 - `SectionLabel` presents concise section context.
 - `BrandMark` renders the decorative `YM.` monogram; the page's heading supplies the accessible name.
+- `icons.tsx` provides 18px outline interface icons and filled GitHub/LinkedIn brand silhouettes. Decorative SVGs are hidden from assistive technology; icon-only links provide accessible names on their anchors.
 
 Keep component APIs strongly typed, semantic and small. Add client components only for real browser-side interaction. Do not create visible links without destinations or inert controls.
 
@@ -62,11 +63,13 @@ Keep component APIs strongly typed, semantic and small. Add client components on
 
 ## Motion
 
-The foundation uses no entrance animations or animation library. Interactive links and buttons may use subtle 160ms colour, border and shadow transitions. Respect `prefers-reduced-motion` by removing transitions and minimizing animation duration.
+The page uses a brief CSS entrance for the hero, profile panel and announcement, enabled only when `prefers-reduced-motion: no-preference`. Content remains visible without animation. Interactive links may use subtle 160ms colour, border, shadow and pressed-state transitions. No animation library is used.
 
 ## Responsive design
 
-Build mobile-first. Let content wrap naturally, use responsive gutters and typography tokens, and switch to multi-column layouts only when there is room. Check that headings, controls and supporting text fit without overlap at narrow widths. Avoid viewport-width font scaling and fixed-height content regions.
+Build mobile-first. Let content wrap naturally, use responsive gutters and typography tokens, and switch to multi-column layouts only when there is room. Check that headings, controls and supporting text fit without overlap at narrow widths. Provide approximately 44px targets for icon-only actions. Avoid viewport-width font scaling and fixed-height content regions.
+
+The footer uses a static release-year constant in the Server Component; update it deliberately when the release year changes rather than deriving it from request-time or client time.
 
 ## Extending the system
 
