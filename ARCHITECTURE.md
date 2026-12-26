@@ -40,9 +40,16 @@ Future AI projects may include separate APIs or applications built with Python, 
 
 ## SEO and accessibility
 
-Future implementation should use the Next.js Metadata API, semantic HTML, canonical URLs, social metadata, structured data, sitemap and robots configuration. Search-engine identity and structured data must remain accurate and must not make unsupported professional claims.
+- `src/lib/site-config.ts` is the source for the public professional identity, production URL, locale, contact routes and verified social profiles.
+- Root metadata uses the native Metadata API, with the canonical production URL, exact default title and description, Open Graph/Twitter fields, and explicit index/follow directives. The root `Viewport` export controls theme colour and dark colour scheme.
+- The homepage's server-rendered JSON-LD graph connects `WebSite`, `ProfilePage` and `Person` using stable canonical identifiers. Dynamic or unsupported personal claims must not be added.
+- `src/app/robots.ts` allows public crawling and references the sitemap. `src/app/sitemap.ts` lists only the current public homepage and avoids fabricated modification timestamps.
+- Native file conventions generate the vector favicon, Apple touch icon and social images. The OG and Twitter images share a source renderer and are designed for static generation without remote assets.
+- Future pages should consume the central configuration, add accurate route-specific metadata, and extend the sitemap only when the page is public.
 
-Accessibility is a baseline requirement: semantic structure, keyboard navigation, visible focus states, sufficient contrast and reduced-motion support should be considered for every interaction.
+SEO cannot guarantee indexing, rankings, rich-result eligibility or identity disambiguation. After deployment, verify Search Console with Google's supplied DNS TXT record, submit the sitemap, inspect/request indexing for the canonical homepage, verify and submit to Bing Webmaster Tools, validate structured data and social previews, add the domain to the approved profiles, and confirm preview deployment indexing controls. Do not claim these integrations are complete before verification.
+
+Accessibility remains a baseline requirement: semantic structure, keyboard navigation, visible focus states, sufficient contrast and reduced-motion support should be considered for every interaction.
 
 ## Performance
 
@@ -53,7 +60,7 @@ Performance should be protected through server-first rendering, minimal JavaScri
 The following are intentionally deferred:
 
 - Detailed content and page layouts for future portfolio sections.
-- Comprehensive SEO and structured data.
+- Route-specific SEO for future portfolio pages and search engine account verification.
 - A blog or CMS.
 - Database and authentication infrastructure.
 - API routes or backend services not required by the portfolio itself.

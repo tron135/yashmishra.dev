@@ -71,6 +71,10 @@ Build mobile-first. Let content wrap naturally, use responsive gutters and typog
 
 The footer uses a static release-year constant in the Server Component; update it deliberately when the release year changes rather than deriving it from request-time or client time.
 
+## Browser and social branding
+
+The browser icon is a self-contained square SVG using the `YM.` monogram as vector paths, with a navy field and cyan strokes for small-size legibility. The Apple touch icon is generated as a 180 × 180 PNG through the native App Router image convention. Open Graph and Twitter previews share the same 1200 × 630 source renderer, using a restrained technical dot field, low-opacity ambient colour, safe margins and system fonts. These source-based assets do not use portraits, external images or remote font requests.
+
 ## Extending the system
 
 Add or adjust semantic CSS variables and their Tailwind `@theme inline` mappings before introducing repeated visual values. Reuse existing component primitives where they fit; create a new component only for repeated behavior or a clearly defined semantic role. Keep route-specific content local to its page and document meaningful design decisions here.
